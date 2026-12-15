@@ -10,6 +10,18 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
+## For agents
+
+The [For agents](https://nomnomburger.github.io/newly-controls/agents/) page teaches an agent to design and build in Newly's style. It reads three files, which you can also give to an agent directly:
+
+- [agents/plan.md](agents/plan.md): how a screen is put together
+- [agents/build.md](agents/build.md): the code for every control, with examples that run on the page
+- [agents/ask.md](agents/ask.md): values, icons, states and fixes
+
+[AGENTS.md](AGENTS.md) points an agent working in this repository to the same three.
+
+## Files
+
 | File | What it holds |
 | --- | --- |
 | `tokens.css` | Colors, shadows, corners and motion, in light and dark |
@@ -20,3 +32,4 @@ Then open http://localhost:8000.
 | `product.js` | Chat bar, conversation, simulator, deploy and feature cards |
 | `sections.js` | What each section shows |
 | `page.js` | Playground, navigation and demo behavior |
+| `agents/` | The For agents page and the files it reads |

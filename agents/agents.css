@@ -1,0 +1,63 @@
+/* The For agents page: a reader for plan.md, build.md and ask.md. */
+.side .back{color:var(--k60)}.side a.mark{color:inherit;text-decoration:none}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{padding:6px 10px;border-radius:var(--s8);corner-shape:var(--smooth);font-size:13px;line-height:16px;color:var(--k50);text-decoration:none;transition:color var(--swift),background-color var(--swift)}
+.toc a:hover{color:var(--k100);background:var(--k03)}.toc a[aria-current]{color:var(--k100);background:var(--k04)}
+
+/* Hand it over */
+.hand{display:flex;align-items:flex-start;gap:16px;padding:15.5px;border:.5px solid var(--k10);border-radius:var(--r16);background:var(--fill)}
+.hand pre{flex:1;min-width:0;margin:0;font:13px/20px var(--font);font-weight:300;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* The reader's bar borrows the chat bar: same shape, same switch, same glow */
+.read{position:sticky;top:12px;z-index:20;width:100%;margin:24px 0 0;--mode:var(--build)}
+.read .bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:11.5px 11.5px 11.5px 19.5px;background:light-dark(rgb(255 255 255/.86),rgb(28 28 30/.86));backdrop-filter:blur(28px) saturate(1.6);-webkit-backdrop-filter:blur(28px) saturate(1.6)}
+.read .bar>:not(.glow){position:relative}
+.read .nm{min-width:0;font:400 14px/17px var(--font);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.read .nm span{margin-left:10px;color:var(--k50);font-size:12px}
+.read .do{display:flex;gap:6px}
+
+/* Markdown. Everything is scoped to direct children, so nothing here reaches into an example. */
+.md{--t:var(--k70);padding-top:8px;font-size:14px;line-height:22px;color:var(--t)}
+.md>:is(p,ul,ol){max-width:640px;margin:12px 0 0;text-wrap:pretty}
+.md>p:first-child{margin-top:28px;font-size:15px;line-height:23px}
+.md>:is(ul,ol){padding-left:20px;display:flex;flex-direction:column;gap:6px}.md>:is(ul,ol)>li::marker{color:var(--k40)}
+.md>:is(.ex,.tw)+:is(p,ul,ol){margin-top:20px}
+.md>h2{margin:72px 0 0;color:var(--k100);scroll-margin-top:76px}
+.md>h3{margin:40px 0 0;font-size:16px;line-height:19px;font-weight:500;color:var(--k100);scroll-margin-top:76px}
+.md>:is(h2,h3):focus{outline:none}
+:is(.md>p,.md li,.tw) strong{font-weight:500;color:var(--k100)}
+:is(.md>p,.md>ul>li,.md>ol>li,.tw) a{color:var(--k100);text-underline-offset:3px;text-decoration-thickness:.5px}
+:is(.md>p,.md>ul>li,.md>ol>li,.tw) code{font:.9em var(--mono);letter-spacing:-.04em;padding:1px 3.5px;border-radius:4px;background:var(--k04);color:var(--k100);overflow-wrap:anywhere}
+.chipc{display:inline-block;width:.8em;height:.8em;margin:0 5px 0 0;border-radius:3px;border:.5px solid var(--k16);vertical-align:-.08em}
+:is(.md>p,.tw) code .ic{display:inline-block;margin-right:5px;vertical-align:-.2em;--i:14px}
+.tw{margin-top:20px;overflow-x:auto;scrollbar-width:thin}
+.tw table{width:100%;border-collapse:collapse;font-size:13px;line-height:19px}
+.tw th{padding:0 20px 8px 0;font-weight:400;font-size:12px;line-height:15px;text-align:left;color:var(--k50);white-space:nowrap}
+.tw td{padding:9px 20px 9px 0;border-top:.5px solid var(--k10);vertical-align:top}.tw td:first-child{color:var(--k100)}
+.tw td:first-child code{white-space:nowrap;overflow-wrap:normal}
+.tw :is(th,td):last-child{padding-right:0}
+.md>.icl{display:flex;flex-wrap:wrap;gap:4px;max-width:none}
+
+/* Code, with the result above it when it can run */
+.ex{margin-top:20px;border:.5px solid var(--k10);border-radius:var(--r16);background:var(--fill);overflow:clip}
+.ex>.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;padding:28px 20px;background:var(--stage);border-bottom:.5px solid var(--k10);color:var(--k100);font-size:14px;line-height:1.45;min-width:0}
+.ex>.demo>*{max-width:100%}.ex>.demo section{margin:0}
+.ex>.demo.block{flex-direction:column;flex-wrap:nowrap}.ex>.demo.block>:not(.simv,.phone,.mini,.comp){width:100%;max-width:464px}
+.ex>.demo.window{display:block;padding:24px;overflow-x:auto}.ex>.demo.window>.fit{margin:0 auto;max-width:none}
+.ex>.cd{position:relative}
+.ex>.cd>pre{margin:0;padding:14px 56px 14px 16px;max-height:420px;overflow:auto;font:12px/18px var(--mono);letter-spacing:-.03em;color:var(--k80);scrollbar-width:thin;tab-size:2}
+.ex>.cd>pre:focus-visible{outline-offset:-3px;border-radius:var(--r16)}
+.ex>.cd::after{content:"";position:absolute;top:0;right:0;bottom:0;width:64px;background:linear-gradient(90deg,transparent,var(--fill) 45%);pointer-events:none}
+.ex>.cd>.ib{position:absolute;z-index:1;top:8px;right:8px}
+.ex>.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:11.5px 15.5px;border-top:.5px solid var(--k10);font-size:12px;line-height:15px;color:var(--k60)}
+.ex>.go:has(>div){flex-direction:column;align-items:flex-start}.ex>.go>div{width:100%;max-width:464px}
+.ex pre .c{color:var(--k50)}.ex pre .s{color:var(--ask-ink)}.ex pre .k{color:var(--build-ink)}
+.err{color:var(--danger-ink)}
+
+@media (max-width:1040px){.side .back .t{display:none}.toc{flex-direction:row;gap:2px}.toc a{white-space:nowrap;padding:9px 10px;border-radius:var(--s10)}.read{top:62px}.md>:is(h2,h3){scroll-margin-top:78px}}
+@media (max-width:760px){
+  .read{position:static}.md>:is(h2,h3){scroll-margin-top:12px}
+  .read .bar{grid-template-columns:minmax(0,1fr) auto;padding-left:15.5px}.read .nm{grid-column:1/-1}.read .seg{justify-self:start}.read .nm span{display:block;margin:4px 0 0}
+  .hand{flex-direction:column}
+  .md>h2{margin-top:56px}.ex>.demo{padding:20px 14px}.ex>.demo.window{padding:14px}
+}

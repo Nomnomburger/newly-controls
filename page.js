@@ -42,13 +42,13 @@ pg.addEventListener('nw',e=>{const k=e.target.dataset?.k;if(k&&e.target.closest(
 pg.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;P[k]=e.target.type==='range'?+e.target.value:e.target.value;draw();});
 
 /* ---------- Sections and side navigation ---------- */
-const secs=window.SECTIONS;let navH=`<div class="mark">${Logo(19.7)}<span>Newly</span></div><div class="nav"><a class="ni" href="#playground"><span class="t">${I('SquaresFour')}</span>Playground</a></div>`,openG=false;
+const secs=window.SECTIONS;let navH=`<div class="mark">${Logo(19.7)}<span>Newly</span></div><div class="nav"><a class="ni" href="#playground"><span class="t">${I('SquaresFour')}</span>Playground</a><a class="ni" href="agents/"><span class="t">${I('Atom')}</span>For agents</a></div>`,openG=false;
 secs.forEach(s=>{if(s.length===1){navH+=(openG?'</div></div>':'')+`<div><div class="lb0">${s[0]}</div><div class="nav">`;openG=true;return;}const[k,l,ic,h,rule,rows]=s;navH+=`<a class="ni" href="#${k}"><span class="t">${I(ic)}</span>${l}</a>`;main.insertAdjacentHTML('beforeend',`<section id="${k}" aria-labelledby="h-${k}"><h2 id="h-${k}">${h}</h2><p class="rule">${rule}</p><div class="rws">${rows.join('')}</div></section>`);});
 const side=$('#side');side.innerHTML=navH+'</div></div>';
-const links=$$('a.ni',side),targets=links.map(x=>document.getElementById(x.hash.slice(1)));let lock=0;
+const links=$$('a.ni[href^="#"]',side),targets=links.map(x=>document.getElementById(x.hash.slice(1)));let lock=0;
 const mark=a=>{links.forEach(l=>l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));if(side.scrollWidth>side.clientWidth&&matchMedia('(max-width:1040px)').matches)side.scrollTo({left:a.offsetLeft-60,behavior:reduce()?'instant':'smooth'});};
 const spy=()=>{if(Date.now()<lock)return;const y=innerHeight*.28;let i=0;targets.forEach((t,j)=>{if(t.getBoundingClientRect().top<=y)i=j;});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=targets.length-1;if(links[i].getAttribute('aria-current')===null)mark(links[i]);};
-side.addEventListener('click',e=>{const a=e.target.closest('a.ni');if(!a)return;e.preventDefault();mark(a);lock=Date.now()+900;const t=document.getElementById(a.hash.slice(1));if(a.hash==='#playground')scrollTo({top:0});else t.scrollIntoView();t.setAttribute('tabindex','-1');t.focus({preventScroll:true});});
+side.addEventListener('click',e=>{const a=e.target.closest('a.ni[href^="#"]');if(!a)return;e.preventDefault();mark(a);lock=Date.now()+900;const t=document.getElementById(a.hash.slice(1));if(a.hash==='#playground')scrollTo({top:0});else t.scrollIntoView();t.setAttribute('tabindex','-1');t.focus({preventScroll:true});});
 addEventListener('scroll',spy,{passive:true});
 
 /* ---------- Demo wiring ---------- */

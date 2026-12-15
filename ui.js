@@ -1,6 +1,8 @@
 /* Newly components: plain functions that return markup, plus one set of delegated behaviours. */
 const NW=(()=>{
 const IC=window.NW_ICONS;
+/* Images load from beside this file, whichever page uses it. */
+const IMG=new URL('img/',document.currentScript?.src||location.href).href;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let uid=0;const id=p=>p+(++uid);
 const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -18,7 +20,7 @@ const Logo=(w=18.14,tone='pink',c='')=>{const g=id('lg');const h=w*13.84/18.137;
 const Button=({label,variant='outline',size='md',icon,trail,full,disabled,loading,state,cls='',attrs={}}={})=>`<button type="button" class="btn ${variant}${size==='md'?'':' '+size}${full?' full':''}${state?' is-'+state:''} ${cls}"${a({disabled,'aria-busy':loading?'true':undefined,...attrs})}>${loading?`<span class="lead">${I('CircleNotch',0,'spin')}</span>`:icon?`<span class="lead">${I(icon)}</span>`:''}<span class="tx">${esc(label)}</span>${trail?`<span class="trail">${I(trail)}</span>`:''}</button>`;
 const IconButton=({icon,label,variant='outline',size='md',round,pressed,disabled,state,kbd,cls='',attrs={}}={})=>`<button type="button" class="ib ${variant}${size==='md'?'':' '+size}${round?' round':''}${state?' is-'+state:''} ${cls}" aria-label="${esc(label)}"${a({disabled,'aria-pressed':pressed===undefined?undefined:String(pressed),'data-tip':label,'data-kbd':kbd,...attrs})}>${I(icon)}</button>`;
 const Copy=(text,{bare}={})=>bare?`<button type="button" class="ib ghost sm muted" aria-label="Copy" data-copy="${esc(text)}"><span class="swap">${I('Copy')}${I('Check')}</span></button>`:`<span class="copyf"><span>${esc(text)}</span><button type="button" class="ib ghost sm muted" aria-label="Copy" data-copy="${esc(text)}"><span class="swap">${I('Copy')}${I('Check')}</span></button></span>`;
-const Chip=({label,icon,img,state,pressed,disabled,attrs={}}={})=>`<button type="button" class="chip${label?'':' sq'}${state?' is-'+state:''}"${a({disabled,'aria-pressed':pressed===undefined?undefined:String(pressed),'aria-label':label?undefined:'More starting points',...attrs})}>${img?`<img src="img/${img}.webp" alt="" class="${img==='github'?'gh':''}"${img==='lovable'?' style="width:14px;height:14px"':''}>`:icon?I(icon):''}${label?esc(label):''}</button>`;
+const Chip=({label,icon,img,state,pressed,disabled,attrs={}}={})=>`<button type="button" class="chip${label?'':' sq'}${state?' is-'+state:''}"${a({disabled,'aria-pressed':pressed===undefined?undefined:String(pressed),'aria-label':label?undefined:'More starting points',...attrs})}>${img?`<img src="${IMG}${img}.webp" alt="" class="${img==='github'?'gh':''}"${img==='lovable'?' style="width:14px;height:14px"':''}>`:icon?I(icon):''}${label?esc(label):''}</button>`;
 const Pill=({label,n,icon,on,attrs={}}={})=>`<button type="button" class="pill${on?' on':''}"${a(attrs)}>${icon?I(icon):''}${esc(label)}${n!==undefined?`<span class="n">${n}</span>`:''}</button>`;
 const PillX=(label)=>`<span class="pill rm">${esc(label)}<button type="button" aria-label="Remove ${esc(label)}" data-rm>${I('X',10)}</button></span>`;
 const Trigger=({label,icon,caret=true,size=14,state,disabled,attrs={}}={})=>`<button type="button" class="trig${state?' is-'+state:''}"${a({disabled,...(caret?{'aria-haspopup':'menu','aria-expanded':'false'}:{}),...attrs})}>${icon?I(icon,size):''}<span>${esc(label)}</span>${caret?I('CaretDown',12,'car'):''}</button>`;
@@ -82,7 +84,7 @@ const Input=({value='',placeholder='',icon,pre,size='md',state,disabled,ro,clear
 const Field=({label,hint,msg,tone,body,opt}={})=>`<div class="fld${tone?' '+tone:''}"><span class="lab"><span>${esc(label)}</span>${opt?`<span>${esc(opt)}</span>`:''}</span>${body}${msg?`<span class="msg">${I(tone==='ok'?'CheckCircle':tone==='bad'?'WarningCircle':'Info')}<span>${esc(msg)}</span></span>`:hint||''}</div>`;
 
 /* People */
-const Avatar=({name,size=28,img,dot,square}={})=>{const ini=(name||'').split(' ').map(w=>w[0]).slice(0,2).join('');const s=`<span class="av" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px${square?`;border-radius:${size*.28}px`:''}" ${name?`role="img" aria-label="${esc(name)}"`:'aria-hidden="true"'}>${img?`<img src="img/${img}.webp" alt="">`:ini?esc(ini):I('User',size*.5)}</span>`;return dot?`<span class="avw">${s}<span class="dot ${dot}"></span></span>`:s;};
+const Avatar=({name,size=28,img,dot,square}={})=>{const ini=(name||'').split(' ').map(w=>w[0]).slice(0,2).join('');const s=`<span class="av" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px${square?`;border-radius:${size*.28}px`:''}" ${name?`role="img" aria-label="${esc(name)}"`:'aria-hidden="true"'}>${img?`<img src="${IMG}${img}.webp" alt="">`:ini?esc(ini):I('User',size*.5)}</span>`;return dot?`<span class="avw">${s}<span class="dot ${dot}"></span></span>`:s;};
 
 /* Glow: Figma's gradient matrix, inverted into an SVG paint */
 const GLOW={bar:[[-.316,-.286,1.174],[.635,-.07,.184],.8],mini:[[.023,-.378,1.008],[.843,.002,.076],.8],tray:[[0,-.528,1.028],[.757,0,.119],1]};
@@ -153,5 +155,5 @@ const tabSet=b=>{const t=b.closest('.tabs');$$('button',t).forEach(x=>{x.setAttr
 
 const ready=r=>{segs(r);$$('.tabs',r).forEach(tabLine);};
 addEventListener('resize',()=>$$('.tabs').forEach(tabLine));document.fonts?.ready.then(()=>ready(document));
-return {I,Logo,esc,id,el,$,$$,a,emit,reduce,Button,IconButton,Copy,Chip,Pill,PillX,Trigger,Seg,Mode,MODES,Platform,Effort,TextSeg,Toggle,Check,Menu,pop,openMenu,closeAll,Select,Input,Field,Avatar,Glow,Dots,setDots,segs,segSet,toast,openLayer,closeTop,copy,Tabs,tabSet,tabLine,ready,place};
+return {IMG,I,Logo,esc,id,el,$,$$,a,emit,reduce,Button,IconButton,Copy,Chip,Pill,PillX,Trigger,Seg,Mode,MODES,Platform,Effort,TextSeg,Toggle,Check,Menu,pop,openMenu,closeAll,Select,Input,Field,Avatar,Glow,Dots,setDots,segs,segSet,toast,openLayer,closeTop,copy,Tabs,tabSet,tabLine,ready,place};
 })();
